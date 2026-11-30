@@ -1,0 +1,55 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # One action sets up pnpm AND Node: pnpm comes from
+      # package.json#devEngines.packageManager (exact version), Node from
+      # .node-version. require-lockfile installs with --frozen-lockfile and fails
+      # when no lockfile exists.
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          cache: 'true'
+          require-lockfile: 'true'
+
+      - name: Check
+        run: pnpm check
+
+      - name: Conformance
+        run: pnpm conformance
+
+      - name: Symlink pair survived checkout
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # One `git ls-files` per path on purpose: `git ls-files -s a, b` treats
+          # "a, b" as a single literal path, matches nothing, and the check below
+          # would silently pass.
+          foreach ($path in 'CLAUDE.md', '.claude/skills') {
+            $mode = git ls-files -s -- $path
+            if (-not $mode) {
+              Write-Error "$path is not in the index."
+              exit 1
+            }
+            if ($mode -notmatch '^120000') {
+              Write-Error "$path was checked out as a regular file; symlink support is required."
+              exit 1
+            }
+          }
+          Write-Output "CLAUDE.md and .claude/skills are symlinks"
+

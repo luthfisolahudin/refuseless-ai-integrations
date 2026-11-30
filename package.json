@@ -1,0 +1,51 @@
+{
+  "name": "@luthfisolahudin/ai-integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Shared runtime, adapters and tooling for AI provider integrations with live model discovery for Pi and OpenCode",
+  "main": "./adapters/opencode/src/index.ts",
+  "exports": {
+    ".": "./adapters/opencode/src/index.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./adapters/pi/src/index.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "pnpm run typecheck && pnpm run test:packages && pnpm run check:boundaries && pnpm run check:catalog && pnpm run report -- --check && pnpm run doctor",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:packages": "pnpm -r test",
+    "check:boundaries": "node packages/dev/cli/src/commands/boundaries.ts",
+    "check:catalog": "node packages/dev/cli/src/commands/check-catalog.ts",
+    "conformance": "pnpm --filter @luthfisolahudin/ai-integrations-conformance test && node --test examples/corpus.test.ts",
+    "report": "node packages/dev/cli/src/commands/report.ts",
+    "doctor": "node packages/dev/cli/src/commands/doctor.ts",
+    "probe:effort": "node packages/dev/cli/src/commands/probe-effort.ts",
+    "probe:routes": "node packages/dev/cli/src/commands/probe-routes.ts",
+    "pricing": "node packages/dev/cli/src/commands/pricing.ts",
+    "quota": "node packages/dev/cli/src/commands/quota.ts",
+    "report:check": "node packages/dev/cli/src/commands/report.ts --check",
+    "test:corpus": "node --test examples/corpus.test.ts"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@opencode/ai": "catalog:",
+    "@opencode/plugin": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "error"
+    }
+  }
+}
