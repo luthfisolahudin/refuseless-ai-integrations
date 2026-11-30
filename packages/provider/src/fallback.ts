@@ -1,9 +1,6 @@
 /**
- * Membership served before the first successful discovery, and when the
- * provider cannot be reached.
- *
- * Without this a network failure registers a provider with zero models, which
- * is indistinguishable from a broken integration. Keep the list short and
- * stable; it is a floor, not a catalog.
+ * Membership served before the first successful discovery, and when Refuseless is
+ * unreachable. One cheap chat model that is in the public list and the keyed
+ * catalog both, so an offline start still has something usable.
  */
-export const FALLBACK: readonly string[] = ["example-chat-cheap"];
+export const FALLBACK: readonly string[] = ["deepseek-v4.1-flash-fast"];

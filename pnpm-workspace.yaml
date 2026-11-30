@@ -3,7 +3,6 @@ packages:
   - "packages/runtime/*"
   - "packages/dev/*"
   - "adapters/*"
-  - "examples/*"
 
 # One version per dependency for the whole workspace. Package manifests reference
 # these with "catalog:" so a host SDK bump is a one-line change here, not a sweep

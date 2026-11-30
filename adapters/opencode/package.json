@@ -1,5 +1,5 @@
 {
-  "name": "@luthfisolahudin/example-integrations-opencode",
+  "name": "@luthfisolahudin/refuseless-integrations-opencode",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "@luthfisolahudin/ai-integrations-opencode": "workspace:*",
-    "@luthfisolahudin/example-integrations-provider": "workspace:*"
+    "@luthfisolahudin/refuseless-integrations-provider": "workspace:*"
   }
 }

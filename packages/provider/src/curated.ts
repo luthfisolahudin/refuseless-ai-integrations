@@ -1,15 +1,11 @@
 import type { ModelFacts } from "@luthfisolahudin/ai-integrations-contract";
 
 /**
- * Facts the catalog cannot express, keyed by model id.
+ * Facts the catalog cannot express.
  *
- * Rules:
- * - only add an entry when the provider is silent or demonstrably wrong;
- * - cite where the fact comes from in `docs/EVIDENCE.md`;
- * - never guess a capability the provider does not declare. Unknown is a valid
- *   answer and it shows up as `default` provenance in `docs/PROVIDERS.md`.
+ * Empty: Refuseless declares context, vision, the effort enum and per-1M USD
+ * prices on every record. A limit it does not state (the output cap) stays a
+ * labelled default rather than a curated guess, because no vendor page publishes
+ * a per-model completion cap to cite. See `docs/EVIDENCE.md`.
  */
-export const curated: Record<string, Partial<ModelFacts>> = {
-	// Example: the provider ships no display name for this id.
-	"example-reason-kimi": { name: "Example Reason Kimi" },
-};
+export const curated: Record<string, Partial<ModelFacts>> = {};

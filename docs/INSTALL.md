@@ -1,23 +1,30 @@
-# Install an integration
+# Install this provider
 
-In the provider checkout, run `pnpm install --frozen-lockfile`. Configure the API key for the provider before starting the host. See [how to create a provider checkout](ADDING-A-PROVIDER.md).
+Run `pnpm install --frozen-lockfile` with the Node version in `.node-version`, and
+export `REFUSELESS_AI_API_KEY` in the environment that launches your host. Keys
+start with `abl_`.
 
-## Pi
+In Pi, load `adapters/pi/src/index.ts` as an extension:
 
-Add the absolute path to the provider's `pi.ts` in `settings.json`:
-
-```json
-{ "extensions": ["<absolute-checkout-path>/pi.ts"] }
+```jsonc
+// ~/.pi/agent/settings.json
+{ "extensions": ["<absolute-checkout-path>/adapters/pi/src/index.ts"] }
 ```
 
-Run `pi --list-models`. Pi may start from the provider's last known inventory. Use a host model refresh to fetch the live catalog.
+In OpenCode, add the checkout directory as a file plugin. The package manifest
+resolves its adapter:
 
-## OpenCode
-
-Add the provider checkout directory in `opencode.json`. Its manifest resolves the plugin entrypoint.
-
-```json
-{ "plugins": ["file://<absolute-checkout-path>"] }
+```jsonc
+// opencode.json
+{ "plugins": ["file:///<absolute-checkout-path>"] }
 ```
 
-Run `opencode models` and find the pack's provider ID.
+Use an absolute file URL such as `file:///C:/Code/refuseless-ai-integrations` on
+Windows or `file:///home/me/code/refuseless-ai-integrations` on Linux.
+
+Verify with `pi --list-models`, `opencode models`, and `pnpm run check:catalog -- --live`.
+
+Discovery needs a key on some networks even though the model list is public: the
+CDN answers `403` to a keyless request. With no key, the host registers the pinned
+fallback model from `packages/provider/src/fallback.ts` and refreshes once a key is
+available.

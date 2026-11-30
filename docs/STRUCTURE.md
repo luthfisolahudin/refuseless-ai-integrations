@@ -5,33 +5,17 @@ Focused packages; layers are derived from the package name and the file path in
 
 | Owner | Paths |
 |---|---|
-| Policy | `packages/runtime/contract` |
-| Discovery and snapshot I/O | `packages/runtime/catalog` |
-| Reusable host factories | `packages/runtime/pi`, `packages/runtime/opencode` |
-| Commands and tests (dev) | `packages/dev/cli`, `packages/dev/conformance` |
+| Upstream runtime | `packages/runtime/{contract,catalog}` |
+| Upstream host factories | `packages/runtime/{pi,opencode}` |
+| Upstream tooling (dev) | `packages/dev/{cli,conformance}` |
 | Vendor data and fixtures | `packages/provider` |
-| Host wiring (thin, per vendor) | `adapters/pi`, `adapters/opencode` |
-| Example packs (template only) | `examples` |
+| Host wiring (thin) | `adapters/pi`, `adapters/opencode` |
 
-## Naming
+`packages/runtime/**` and `packages/dev/**` are copied from
+[luthfisolahudin/ai-integrations](https://github.com/luthfisolahudin/ai-integrations)
+and pinned by `ai-integrations.lock.json`. Everything else is owned here.
 
-`@luthfisolahudin/<project>-integrations-<role>` — the head token is the owner
-project, the tail is the role. `ai-integrations-pi` is the factory;
-`9router-integrations-pi` is that checkout's wiring.
+A vendor id lives only in `packages/provider`: the adapters import
+`@luthfisolahudin/refuseless-integrations-provider` and read `provider.packs[0]`.
 
-## The #provider alias
-
-A package that needs the vendor imports `#provider`. Each consumer package maps
-it to `src/provider.ts`, a one-line re-export of
-`../../../provider/src/index.ts` — the layout depth (`packages/<marker>/<pkg>`)
-is the same in every checkout, so the shim is identical everywhere. Only cli and
-conformance declare the alias; a factory importing it fails to resolve.
-
-## Copy-in surface
-
-`packages/runtime/**` and `packages/dev/**` are what a downstream checkout copies
-from a tagged release (see [SYNC](SYNC.md)). Everything else is owned by the
-checkout. `examples/corpus.test.ts` is template-only because it needs the tier
-packs a downstream repo deletes.
-
-See [the runtime flow](DESIGN.md) and [the downstream update procedure](SYNC.md).
+See [the update procedure](SYNC.md).

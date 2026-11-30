@@ -19,9 +19,9 @@
     ]
   },
   "include": [
+    "scripts/**/*.ts",
     "packages/**/*.ts",
     "adapters/**/*.ts",
-    "examples/**/*.ts",
-    "scripts/**/*.ts"
+    "verify-live.ts"
   ]
 }

@@ -8,6 +8,4 @@
  * A model with no entry stays visible without an effort menu. That is the
  * correct outcome for an unmeasured route, and `task check:catalog` reports it.
  */
-export const MEASURED_WIRE_EFFORT: Readonly<Record<string, string>> = {
-	"example-chat-1": "max",
-};
+export const MEASURED_WIRE_EFFORT: Readonly<Record<string, string>> = {};

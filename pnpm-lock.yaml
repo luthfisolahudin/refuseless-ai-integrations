@@ -230,7 +230,7 @@ importers:
       '@luthfisolahudin/ai-integrations-opencode':
         specifier: workspace:*
         version: link:../../packages/runtime/opencode
-      '@luthfisolahudin/example-integrations-provider':
+      '@luthfisolahudin/refuseless-integrations-provider':
         specifier: workspace:*
         version: link:../../packages/provider
 
@@ -239,21 +239,9 @@ importers:
       '@luthfisolahudin/ai-integrations-pi':
         specifier: workspace:*
         version: link:../../packages/runtime/pi
-      '@luthfisolahudin/example-integrations-provider':
+      '@luthfisolahudin/refuseless-integrations-provider':
         specifier: workspace:*
         version: link:../../packages/provider
-
-  examples/tier-b:
-    dependencies:
-      '@luthfisolahudin/ai-integrations-contract':
-        specifier: workspace:*
-        version: link:../../packages/runtime/contract
-
-  examples/tier-c:
-    dependencies:
-      '@luthfisolahudin/ai-integrations-contract':
-        specifier: workspace:*
-        version: link:../../packages/runtime/contract
 
   packages/dev/cli:
     dependencies:

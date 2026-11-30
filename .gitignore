@@ -1,9 +1,21 @@
+# Build and dependencies are never committed.
 node_modules/
+.pnpm-store/
 dist/
-.DS_Store
-*.log
+coverage/
 .cache/
+*.log
+*.tmp
+.DS_Store
+
+# Local secrets and credentials
 .env
 .env.*
 !.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+
+# mise state
 .mise/

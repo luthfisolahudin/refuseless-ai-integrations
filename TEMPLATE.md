@@ -1,3 +1,6 @@
-# Use this repository as a provider starter
+# Copied engine
 
-[Generate a provider checkout](docs/ADDING-A-PROVIDER.md) with a pinned engine. [Update or adopt the engine](docs/SYNC.md) when you need to change that pin.
+[Update the copied engine](docs/SYNC.md) using a release tag from the upstream
+template. This checkout is pinned to `v2.7.1`; the vendor surface
+(`packages/provider`, `adapters/*`, `scripts/capture-fixtures.ts`,
+`verify-live.ts`) is owned here and is never overwritten by a sync.

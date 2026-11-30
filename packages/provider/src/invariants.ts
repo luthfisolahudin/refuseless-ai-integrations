@@ -2,39 +2,47 @@ import type { ModelFacts } from "@luthfisolahudin/ai-integrations-contract";
 
 export interface CapabilityInvariant {
 	readonly id: string;
-	/**
-	 * Keys are either `ModelFacts` fields or the modality shorthands below.
-	 * Kept loose on purpose: every entry asserts only the facts it curates.
-	 */
 	readonly expected: Readonly<Record<string, boolean | number | string>>;
 	readonly note: string;
 }
 
 /**
- * Curated ground truth, independent of the provider's own claims.
+ * Ground truth for facts the Refuseless catalog can be checked against.
  *
- * A provider that silently drops `vision` does not throw: both host projections
- * just stop offering image input. These assertions turn that class of regression
- * into a failing `task check:catalog`.
+ * The catalog declares these per model, and the vendor documents agree, so each
+ * invariant is a pin against a silent regression (a dropped field rendering as a
+ * `default` guess) rather than a correction. The `vision: false` pin matters most:
+ * an omitted field would let models.dev promote an image capability the route
+ * does not have, and that fails only when someone sends an image.
  *
- * Two rules:
- * - assert only externally verifiable facts (vendor docs, model cards), never
- *   whatever the catalog happens to report today;
- * - assert only facts this pack itself provides (catalog or curated). A value that
- *   comes from models.dev cannot be verified offline, so `task check:catalog` in CI
- *   would compare against nothing and the assertion would test models.dev instead
- *   of this integration.
+ * An invariant may name a model the catalog currently omits: the engine reports
+ * those instead of failing, so a fact can wait for the id to come back. Gemma 4
+ * 26B Storyteller was served on 2026-11-30 and had been withdrawn by 2026-12-01
+ * while the vendor's model page still listed it, which is exactly the case a
+ * membership assertion would get wrong.
+ *
+ * See `docs/EVIDENCE.md` for the capture and the vendor page behind each row.
  */
 export const CAPABILITY_INVARIANTS: readonly CapabilityInvariant[] = [
 	{
-		id: "example-chat-1",
-		expected: { vision: true, reasoning: true, tools: true, contextWindow: 1_000_000 },
-		note: "1M context, image input, tool calls; the vendor's own model page lists all three.",
+		id: "glm-5.3-abliterated",
+		expected: { vision: false, reasoning: true, contextWindow: 1_048_576 },
+		note: "docs.refuseless.com/models lists GLM 5.3 Abliterated as text-only at 1,048,576 context; the catalog's vision:false is first-party here.",
 	},
 	{
-		id: "example-reason-kimi",
-		expected: { vision: true, reasoning: true, videoInput: false },
-		note: "Image input only; video is not accepted by this route.",
+		id: "glm-5.3-flash-abliterated",
+		expected: { vision: true, reasoning: true, contextWindow: 1_048_576 },
+		note: "docs.refuseless.com/models: GLM 5.3 Flash Abliterated accepts images at 1,048,576 context.",
+	},
+	{
+		id: "deepseek-v4.1-flash-abliterated",
+		expected: { vision: true, reasoning: true, contextWindow: 1_048_576 },
+		note: "docs.refuseless.com/models: DeepSeek V4.1 Flash Abliterated accepts images at 1,048,576 context.",
+	},
+	{
+		id: "deepseek-v4.1-flash-fast",
+		expected: { vision: true, reasoning: true, contextWindow: 1_048_576 },
+		note: "docs.refuseless.com/models: DeepSeek V4.1 Flash on standard weights accepts images at 1,048,576 context.",
 	},
 ];
 
