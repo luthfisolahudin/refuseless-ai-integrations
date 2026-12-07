@@ -1,10 +1,10 @@
 # Update the copied packages
 
 `packages/runtime` and `packages/dev` are copies from a tagged release of
-`luthfisolahudin/ai-integrations`, currently **v2.7.1**.
+`luthfisolahudin/ai-integrations`, currently **v2.9.0**.
 
 ```sh
-pnpm run sync:upstream --tag v2.7.1
+pnpm run sync:upstream --tag v2.9.0
 git diff -- packages/runtime packages/dev ai-integrations.lock.json
 pnpm check
 ```
